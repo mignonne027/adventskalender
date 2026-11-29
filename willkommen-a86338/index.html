@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Willkommen · Dein Adventskalender</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: herzlich, persönlich, ein kurzer Willkommensbrief
+IDEA: eine Grußkarte, die man nach dem Kauf öffnet
+PICTURE: der Fuchs im Herz-Schal
+COLOUR and TYPE: Creme, Lavendel, Violett, Salbei · Playfair Display + Lato
+LAYOUT: eine ruhige Karte: Bild, Gruß, zwei Schritte mit Buttons, Hinweis
+*/
+:root{--creme:#FAF7F2;--lav:#EDE6F5;--sal-h:#D8E8D4;--sal:#7A9E73;--vio:#7B5EA7;--vio-d:#5C3D8F;--vio-h:#B89DD4;--ink:#3B2A5A;--soft:#5a4a72}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+body{background:linear-gradient(170deg,#FAF7F2 0%,#F3EEF8 55%,#E6DDF1 100%);min-height:100vh;color:var(--ink);font:300 17px/1.65 'Lato',sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+.card{max-width:640px;margin:40px auto;background:#fff;border-radius:30px;overflow:hidden;box-shadow:0 40px 80px -50px rgba(59,42,90,.6)}
+.pic{position:relative;height:300px;overflow:hidden}
+.pic img{width:100%;height:100%;object-fit:cover;object-position:50% 42%;display:block}
+.pic::after{content:"";position:absolute;inset:auto 0 0 0;height:90px;background:linear-gradient(180deg,rgba(255,255,255,0),#fff)}
+.in{padding:6px clamp(22px,6vw,48px) 40px}
+.eyebrow{font-weight:700;font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--sal)}
+h1{font-family:'Playfair Display',serif;font-weight:400;font-size:clamp(32px,6vw,44px);line-height:1.1;margin:12px 0 16px;text-wrap:balance}
+h1 em{font-style:italic;color:var(--vio)}
+p{color:var(--soft)}p+p{margin-top:10px}
+.step{display:grid;grid-template-columns:44px 1fr;gap:16px;margin-top:28px;padding-top:26px;border-top:1px solid var(--lav)}
+.n{width:44px;height:44px;border-radius:50%;background:var(--lav);color:var(--vio-d);font-family:'Playfair Display',serif;font-size:21px;display:flex;align-items:center;justify-content:center}
+h2{font-family:'Playfair Display',serif;font-weight:500;font-size:22px;margin-bottom:4px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;margin-top:14px;padding:13px 26px;border-radius:999px;background:var(--vio);color:#fff;text-decoration:none;font-size:16.5px;box-shadow:0 14px 30px -16px rgba(92,61,143,.75)}
+.btn:hover{background:var(--vio-d)}
+.btn:focus-visible{outline:3px solid var(--vio-h);outline-offset:3px}
+.btn.alt{background:#fff;color:var(--vio-d);border:1px solid var(--vio-h);box-shadow:none}
+.btn.off{background:#a597bd;pointer-events:none}
+.tip{font-size:14.5px;margin-top:10px}
+.give{margin-top:30px;padding:20px 22px;border-radius:18px;background:var(--sal-h);color:var(--ink);font-size:15.5px}
+.give b{font-weight:700}
+.small{margin-top:26px;font-size:13.5px;color:#7a6c8f}
+.sign{font-family:'Playfair Display',serif;font-style:italic;font-size:20px;color:var(--vio-d);margin-top:22px}
+@media (max-width:600px){.card{margin:0;border-radius:0}.pic{height:240px}.step{grid-template-columns:1fr;gap:10px}}
+</style>
+</head>
+<body>
+<main class="card">
+  <div class="pic"><img src="img/fuchs-schal.jpg" alt="Illustration: ein Fuchs sitzt mit geschlossenen Augen, eingehüllt in einen warmen Schal mit Herz, im Schnee" width="700" height="1244"></div>
+  <div class="in">
+    <div class="eyebrow">Heal · Grow · Love</div>
+    <h1>Schön, dass du <em>dabei bist</em></h1>
+    <p>Danke für dein Vertrauen. Ab dem 1. Dezember öffnet sich jeden Tag ein Türchen für dich – mit einer kleinen Übung, die dich wieder ein Stück mehr bei dir ankommen lässt.</p>
+
+    <div class="step">
+      <div class="n">1</div>
+      <div>
+        <h2>Dein Kalender</h2>
+        <p>Öffne deinen Kalender und speichere ihn gleich als Lesezeichen oder auf deinem Home-Bildschirm. Bitte gib den Link nicht weiter – danke!</p>
+        <a class="btn" id="cal" href="https://mignonne027.github.io/adventskalender/kalender-ed387e/" target="_blank" rel="noopener">Zum Adventskalender</a>
+        <p class="tip">Tipp: Am Handy im Browser auf „Teilen“ und dann „Zum Home-Bildschirm“ tippen.</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="n">2</div>
+      <div>
+        <h2>Deine tägliche Erinnerung <span style="font-size:15px;color:#7a6c8f;font-family:Lato,sans-serif;font-weight:300">(freiwillig)</span></h2>
+        <p>In meinem privaten Telegram-Kanal erinnere ich dich jeden Morgen an das neue Türchen. Andere Mitglieder sehen weder deinen Namen noch deine Telefonnummer.</p>
+        <a class="btn alt" id="tg" href="#">Dem Telegram-Kanal beitreten</a>
+      </div>
+    </div>
+
+    <div class="give"><b>Danke, dass du mithilfst:</b> Der gesamte Erlös deines Kalenders geht an UN Women Austria zur Unterstützung von Frauen und Mädchen in Afghanistan. Nach dem Advent erfährst du, wie viel gemeinsam zusammengekommen ist.</div>
+
+    <p class="sign">Von Herzen, Christina</p>
+    <p class="small">Du hast eine Frage oder findest deinen Link nicht mehr? Schreib mir über <a href="https://www.christina-pletzer.at" target="_blank" rel="noopener" style="color:var(--vio)">christina-pletzer.at</a>. Der Kalender ist ein Selbsthilfe-Impuls und ersetzt keine Psychotherapie, klinisch-psychologische, ärztliche oder psychiatrische Behandlung. In akuten Krisen erreichst du die Telefonseelsorge rund um die Uhr unter 142.</p>
+  </div>
+</main>
+<script>
+{
+  // Hier den Einladungslink des Telegram-Kanals eintragen:
+  const TELEGRAM_LINK = "https://t.me/+w6INU4OuQsEwZjlk";
+  const tg = document.getElementById("tg");
+  if (TELEGRAM_LINK) { tg.href = TELEGRAM_LINK; tg.target = "_blank"; tg.rel = "noopener"; }
+  else { tg.classList.add("off"); tg.textContent = "Einladungslink folgt in Kürze"; tg.removeAttribute("href"); }
+}
+</script>
+</body>
+</html>
