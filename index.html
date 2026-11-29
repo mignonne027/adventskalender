@@ -68,9 +68,9 @@ p+p{margin-top:12px}
 .steps p{font-size:15.5px;color:#d9cfe8}
 
 /* Spende */
-.give{display:grid;grid-template-columns:auto 1fr;gap:34px;align-items:center;background:#fff;border-radius:26px;padding:34px;box-shadow:0 24px 50px -36px rgba(92,61,143,.7)}
-.give .big{font-family:'Playfair Display',serif;font-size:clamp(60px,9vw,96px);line-height:1;color:var(--sal)}
-.give .big small{display:block;font-family:'Lato',sans-serif;font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--soft);margin-top:8px;font-weight:700}
+.give{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:44px;align-items:start;background:#fff;border-radius:26px;padding:34px;box-shadow:0 24px 50px -36px rgba(92,61,143,.7)}
+.give .big{font-family:'Playfair Display',serif;font-size:clamp(60px,8vw,88px);line-height:1;color:var(--sal);padding:22px 28px 0 0;border-right:1px solid var(--lav);align-self:stretch}
+.give .big small{display:block;font-family:'Lato',sans-serif;font-size:12.5px;letter-spacing:.12em;line-height:1.6;text-transform:uppercase;color:var(--soft);margin-top:16px;font-weight:700}
 .give a{color:var(--vio)}
 
 /* Über mich */
@@ -100,7 +100,8 @@ footer a{color:var(--vio)}
   .art{order:-1;max-width:300px}
   .lead{margin:0 auto}
   .cols,.steps{grid-template-columns:1fr}
-  .give{grid-template-columns:1fr;text-align:center;padding:28px 22px}
+  .give{grid-template-columns:1fr;text-align:center;padding:28px 22px;gap:24px}
+  .give .big{border-right:0;border-bottom:1px solid var(--lav);padding:0 0 22px}
   .me{grid-template-columns:1fr;gap:28px}
   .me img{margin:0 auto;max-width:280px}
 }
