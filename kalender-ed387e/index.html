@@ -493,7 +493,6 @@ function show(n){
       a.querySelectorAll("span,em,b,small").forEach(e=>{ e.innerHTML=e.innerHTML.replace(/^\s*▶\uFE0E?\s*/,"").replace(/\s*↗\uFE0E?\s*$/,""); });
       const t=document.createElement("span"); t.className="xt"; while(a.firstChild) t.appendChild(a.firstChild);
       a.classList.add("x"); a.innerHTML=`<span class="xi">${ICON[kind]}</span>`; a.appendChild(t);
-      a.insertAdjacentHTML("beforeend",`<span class="xgo">${ICON.go}</span>`);
     });
     (function fix(node){ node.childNodes.forEach(c=>{ if(c.nodeType===3){ if(/[↗▶](?!\uFE0E)/.test(c.nodeValue)) c.nodeValue=c.nodeValue.replace(/([↗▶])(?!\uFE0E)/g,"$1\uFE0E"); } else fix(c); }); })(rich);
     rich.querySelectorAll(".gentle").forEach(g=>{ const b=g.querySelector("b"); const w=document.createElement("div"); while(g.firstChild) w.appendChild(g.firstChild); g.innerHTML=`<span class="gi">${ICON.leaf}</span>`; g.appendChild(w); });
