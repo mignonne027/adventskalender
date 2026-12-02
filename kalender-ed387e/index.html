@@ -107,6 +107,17 @@
   .rich .extra.book small{font-size:13.5px;color:#6a5b80;margin-top:4px}
   .rich .extra.book .more{display:block;font-style:normal;font-size:13px;color:var(--violett);margin-top:6px}
   a.extra.book:hover{border-color:var(--violett-hell);background:var(--lavendel)}
+  a.extra.x{display:flex;align-items:center;gap:14px;padding:14px 14px 14px 16px;border-radius:18px;transition:background .2s,border-color .2s,transform .2s,box-shadow .2s}
+  a.extra.x:hover{transform:translateY(-1px);box-shadow:0 14px 28px -20px rgba(59,42,90,.55)}
+  .extra .xi{flex:0 0 46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;background:var(--violett);box-shadow:0 8px 18px -10px rgba(92,61,143,.8)}
+  .extra.pdf .xi{background:#7A9E73;box-shadow:0 8px 18px -10px rgba(80,110,75,.8)}
+  .extra.book .xi{background:var(--lavendel);color:var(--violett-dunkel);box-shadow:none}
+  .extra .xi svg{width:20px;height:20px}
+  .extra .xt{flex:1;min-width:0}
+  .extra .xt > span{display:block;font-family:'Playfair Display',serif;font-size:17px;line-height:1.3;color:var(--tinte)}
+  .extra .xgo{flex:0 0 34px;height:34px;border-radius:50%;border:1px solid var(--lavendel);color:var(--violett);display:flex;align-items:center;justify-content:center;transition:all .2s}
+  .extra .xgo svg{width:15px;height:15px}
+  a.extra.x:hover .xgo{background:var(--violett);border-color:var(--violett);color:#fff}
   .rich .impuls p.txt{font-family:'Lato',sans-serif;font-style:normal;font-size:15px;color:#4a3c62;text-align:left}
   .rich .impuls p.lead-i{font-size:19px}
   .src{display:none;margin-top:14px;font-size:12px;padding:8px 12px;border-radius:10px;background:#fff;border:1px dashed var(--violett-hell);color:var(--violett-dunkel)}
@@ -443,6 +454,10 @@ function render(){
 
 const TONE_OF = n => ["lav","sage","ink"][(n*7)%3];
 const ICON = {
+  play:'<svg viewBox="0 0 24 24"><path d="M8.5 5.8v12.4c0 .8.9 1.3 1.6.8l9.3-6.2c.6-.4.6-1.2 0-1.6L10.1 5c-.7-.5-1.6 0-1.6.8z" fill="currentColor"/></svg>',
+  down:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg>',
+  open:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5C6.5 4.5 9.5 4.7 12 6.5c2.5-1.8 5.5-2 8-1v13c-2.5-1-5.5-.8-8 1-2.5-1.8-5.5-2-8-1z"/><path d="M12 6.5v13"/></svg>',
+  go:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg>',
   audio:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></svg>',
   pdf:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg>',
   yt:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg>',
@@ -473,6 +488,14 @@ function show(n){
       (sec||rich).appendChild(el);
     });
     rich.querySelectorAll("ol").forEach(ol=>{ ol.classList.add("steps"); [...ol.children].forEach((li,i)=>{ li.innerHTML=`<span class="sn">${i+1}</span><span>${li.innerHTML}</span>`; }); });
+    rich.querySelectorAll("a.extra.yt, a.extra.pdf, a.extra.book").forEach(a=>{
+      const kind=a.classList.contains("yt")?"play":a.classList.contains("pdf")?"down":"open";
+      a.querySelectorAll("span,em,b,small").forEach(e=>{ e.innerHTML=e.innerHTML.replace(/^\s*▶\uFE0E?\s*/,"").replace(/\s*↗\uFE0E?\s*$/,""); });
+      const t=document.createElement("span"); t.className="xt"; while(a.firstChild) t.appendChild(a.firstChild);
+      a.classList.add("x"); a.innerHTML=`<span class="xi">${ICON[kind]}</span>`; a.appendChild(t);
+      a.insertAdjacentHTML("beforeend",`<span class="xgo">${ICON.go}</span>`);
+    });
+    (function fix(node){ node.childNodes.forEach(c=>{ if(c.nodeType===3){ if(/[↗▶](?!\uFE0E)/.test(c.nodeValue)) c.nodeValue=c.nodeValue.replace(/([↗▶])(?!\uFE0E)/g,"$1\uFE0E"); } else fix(c); }); })(rich);
     rich.querySelectorAll(".gentle").forEach(g=>{ const b=g.querySelector("b"); const w=document.createElement("div"); while(g.firstChild) w.appendChild(g.firstChild); g.innerHTML=`<span class="gi">${ICON.leaf}</span>`; g.appendChild(w); });
     card.querySelector(".close").addEventListener("click", hide);
     const ov0=document.getElementById("overlay"); ov0.classList.remove("show"); void ov0.offsetWidth; ov0.classList.add("show");
