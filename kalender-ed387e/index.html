@@ -197,10 +197,10 @@
   .tile > div{flex:1;min-width:0}
   .ti{flex:0 0 40px;height:40px;border-radius:12px;background:var(--lavendel);color:var(--violett-dunkel);display:flex;align-items:center;justify-content:center}
   .ti svg{width:22px;height:22px}
-  .today{background:var(--tinte);color:var(--creme);border-radius:22px;padding:30px 28px;text-align:center;position:relative;overflow:hidden;margin-bottom:6px}
-  .today::before{content:"";position:absolute;left:50%;top:-80px;width:260px;height:160px;transform:translateX(-50%);background:radial-gradient(ellipse,rgba(184,157,212,.45),rgba(184,157,212,0) 70%)}
-  .today .tl{position:relative;font-size:11px;letter-spacing:.26em;text-transform:uppercase;font-weight:700;color:var(--salbei-hell)}
-  .today p{position:relative;font-family:'Playfair Display',serif;font-style:italic;font-size:24px;line-height:1.4;margin-top:10px}
+  .satzheute{background:var(--tinte);color:var(--creme);border-radius:22px;padding:30px 28px;text-align:center;position:relative;overflow:hidden;margin-bottom:6px}
+  .satzheute::before{content:"";position:absolute;left:50%;top:-80px;width:260px;height:160px;transform:translateX(-50%);background:radial-gradient(ellipse,rgba(184,157,212,.45),rgba(184,157,212,0) 70%)}
+  .satzheute .tl{position:relative;font-size:11px;letter-spacing:.26em;text-transform:uppercase;font-weight:700;color:var(--salbei-hell)}
+  .satzheute p{position:relative;font-family:'Playfair Display',serif;font-style:italic;font-size:24px;line-height:1.4;margin-top:10px}
   .src{margin-top:18px}
   .door.opening{animation:dooropen .42s ease forwards;transform-origin:left center}
   @keyframes dooropen{to{transform:perspective(600px) rotateY(-68deg);opacity:.35}}
@@ -515,7 +515,7 @@ function show(n){
       <div class="gentle"><span class="gi">${ICON.leaf}</span><div><b>Wenn es zu viel ist</b>${x.g}</div></div>
       ${extras?`<div class="sect"><span class="slabel">Für dich dazu</span></div><div class="tiles">${extras}</div>`:""}
       ${x.info?`<div class="sect"><span class="slabel">Dein Infoblatt</span></div><a class="infoblatt" href="${x.info.src}" target="_blank" rel="noopener"><img src="${x.info.src}" alt="${x.info.alt}" loading="lazy"><span>In voller Größe öffnen ↗</span></a>`:""}
-      <div class="today"><span class="tl">Dein Satz für heute</span><p>„${x.a}“</p></div>
+      <div class="satzheute"><span class="tl">Dein Satz für heute</span><p>„${x.a}“</p></div>
       <div class="src${x.neu?" neu":""}">Quelle: ${x.src}</div>
     </div>`;
   }
